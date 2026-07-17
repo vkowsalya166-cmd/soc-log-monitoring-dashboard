@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Log Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔒 SOC Log Monitoring Dashboard</h1>
+            <p>Real-time Security Operations Center Log Monitoring</p>
+        </header>
+
+        <!-- Statistics Section -->
+        <section class="statistics">
+            <div class="stat-card critical">
+                <h3>Critical Alerts</h3>
+                <p id="critical-count">0</p>
+            </div>
+            <div class="stat-card high">
+                <h3>High Alerts</h3>
+                <p id="high-count">0</p>
+            </div>
+            <div class="stat-card medium">
+                <h3>Medium Alerts</h3>
+                <p id="medium-count">0</p>
+            </div>
+            <div class="stat-card low">
+                <h3>Low Alerts</h3>
+                <p id="low-count">0</p>
+            </div>
+            <div class="stat-card total">
+                <h3>Total Events</h3>
+                <p id="total-count">0</p>
+            </div>
+        </section>
+
+        <!-- Logs Table Section -->
+        <section class="logs-section">
+            <h2>Recent Security Events</h2>
+            <table class="logs-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Event Type</th>
+                        <th>Severity</th>
+                        <th>Source IP</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="logs-table-body">
+                    <tr>
+                        <td colspan="5">Loading logs...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Last updated: <span id="last-updated">--</span></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
